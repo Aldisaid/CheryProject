@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - PT. Cherry Lamda Sejahtera</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body.login-page {
+    background: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .login-body {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .login-bg-logo {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 420px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .login-bg-text {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 200px;
+    font-weight: 900;
+    color: #c0392b;
+    opacity: 0.08;
+    pointer-events: none;
+    letter-spacing: -10px;
+    font-family: 'Georgia', serif;
+  }
+  .login-card {
+    background: #e8e8e8;
+    border-radius: 12px;
+    padding: 40px 50px;
+    width: 340px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+  }
+  .login-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #222;
+  }
+  .login-card input {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #d8d8d8;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    outline: none;
+  }
+  .login-card input:focus {
+    background: #ccc;
+  }
+  .btn-login {
+    width: 100%;
+    padding: 12px;
+    background: #555;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-login:hover {
+    background: #333;
+  }
+  .login-note {
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+  .login-error {
+    color: #c0392b;
+    font-size: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+    display: none;
+  }
+</style>
+</head>
+<body class="login-page">
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-brand">
+      <div class="brand-logo">
+        <svg width="52" height="32" viewBox="0 0 52 32" fill="none">
+          <ellipse cx="26" cy="16" rx="25" ry="13" fill="#d0d0d0" stroke="#aaa" stroke-width="1.5"/>
+          <polygon points="26,4 36,20 16,20" fill="#888" stroke="#777" stroke-width="0.5"/>
+          <polygon points="26,4 36,20 26,14" fill="#aaa"/>
+          <polygon points="26,4 16,20 26,14" fill="#bbb"/>
+        </svg>
+      </div>
+      <span class="brand-name">CHERY</span>
+    </div>
+  </header>
+  <div class="sub-header">
+    <span>PT. CHERRY LAMDA SEJAHTERA</span>
+  </div>
+
+  <!-- Login Body -->
+  <div class="login-body">
+    <div class="login-bg-logo">
+      <svg width="420" height="260" viewBox="0 0 420 260" fill="none">
+        <ellipse cx="210" cy="130" rx="205" ry="108" fill="#888" stroke="#666" stroke-width="3"/>
+        <polygon points="210,30 310,165 110,165" fill="#555" stroke="#444" stroke-width="1"/>
+        <polygon points="210,30 310,165 210,110" fill="#777"/>
+        <polygon points="210,30 110,165 210,110" fill="#999"/>
+      </svg>
+    </div>
+    <div class="login-bg-text">CHERY</div>
+
+    <div class="login-card">
+      <div>
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="" autocomplete="username">
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="" autocomplete="current-password">
+      </div>
+      <div class="login-error" id="loginError">Username atau password salah!</div>
+      <button class="btn-login" onclick="doLogin()">Login</button>
+      <p class="login-note">Nama profil Canva Anda tidak akan dibagikan. Jangan pernah mengirimkan kata sandi.</p>
+    </div>
+  </div>
+
+  <script>
+    function doLogin() {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      const err = document.getElementById('loginError');
+      if (!u || !p) {
+        err.style.display = 'block';
+        err.textContent = 'Username dan password harus diisi!';
+        return;
+      }
+      // Demo credentials
+      if ((u === 'admin' && p === 'admin') || (u === 'sales' && p === 'sales')) {
+        // Save session
+        sessionStorage.setItem('user', u === 'admin' ? 'Admin Sales' : 'Sales');
+        window.location.href = 'dashboard.html';
+      } else {
+        err.style.display = 'block';
+        err.textContent = 'Username atau password salah! (Gunakan admin/admin)';
+      }
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') doLogin();
+    });
+  </script>
+</body>
+</html>

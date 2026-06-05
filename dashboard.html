@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - PT. Cherry Lamda Sejahtera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-brand">
+      <div class="brand-logo">
+        <svg width="52" height="32" viewBox="0 0 52 32" fill="none">
+          <ellipse cx="26" cy="16" rx="25" ry="13" fill="#d0d0d0" stroke="#aaa" stroke-width="1.5"/>
+          <polygon points="26,4 36,20 16,20" fill="#888" stroke="#777" stroke-width="0.5"/>
+          <polygon points="26,4 36,20 26,14" fill="#aaa"/>
+          <polygon points="26,4 16,20 26,14" fill="#bbb"/>
+        </svg>
+      </div>
+      <span class="brand-name">CHERY</span>
+    </div>
+    <div class="header-user" id="headerUser">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" fill="#fff"/><ellipse cx="11" cy="17" rx="7" ry="4" fill="#fff"/></svg>
+      <span id="userName">Admin Sales</span>
+      <span>&#8964;</span>
+      <div class="user-dropdown">
+        <a href="#" onclick="doLogout()">&#128682; Logout</a>
+      </div>
+    </div>
+  </header>
+  <div class="sub-header"><span>PT. CHERRY LAMDA SEJAHTERA</span></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <a href="dashboard.html" class="sidebar-item active" title="Home">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3l9 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="12" width="14" height="9" rx="1" stroke="#fff" stroke-width="2"/></svg>
+        <span class="sidebar-label">Home</span>
+      </a>
+      <a href="input-customer.html" class="sidebar-item" title="Input Data">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v11M7 9l5 5 5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="17" width="16" height="3" rx="1" fill="#fff"/></svg>
+        <span class="sidebar-label">Input Data</span>
+      </a>
+      <a href="input-spk.html" class="sidebar-item" title="Tracking">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+        <span class="sidebar-label">Tracking</span>
+      </a>
+      <a href="report-stnk.html" class="sidebar-item" title="Download Data">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v11M7 9l5 5 5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sidebar-label">Download Data</span>
+      </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="dashboard-grid">
+
+        <!-- STNK SELESAI -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            STNK SELESAI
+            <button class="card-add-btn" onclick="window.location.href='report-stnk.html'" title="Lihat Report STNK">+</button>
+          </div>
+          <div id="stnkList">
+            <!-- Loaded from localStorage -->
+          </div>
+        </div>
+
+        <!-- BPKB SELESAI -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            BPKB SELESAI
+            <button class="card-add-btn" onclick="window.location.href='report-bpkb.html'" title="Lihat Report BPKB">+</button>
+          </div>
+          <div id="bpkbList">
+          </div>
+        </div>
+
+        <!-- SPK HARI INI -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            SPK HARI INI
+            <button class="card-add-btn" onclick="window.location.href='input-spk.html'" title="Input SPK">+</button>
+          </div>
+          <div id="spkList">
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Check auth
+    const user = sessionStorage.getItem('user') || 'Admin Sales';
+    document.getElementById('userName').textContent = user;
+
+    function doLogout() {
+      sessionStorage.clear();
+      window.location.href = 'login.html';
+    }
+
+    // Sidebar toggle on hover (expand label)
+    const sidebar = document.getElementById('sidebar');
+    sidebar.addEventListener('mouseenter', () => sidebar.classList.add('expanded'));
+    sidebar.addEventListener('mouseleave', () => sidebar.classList.remove('expanded'));
+
+    // Load dashboard data from localStorage
+    function renderDashboard() {
+      // STNK
+      const stnkData = JSON.parse(localStorage.getItem('stnk_data') || '[]');
+      const stnkList = document.getElementById('stnkList');
+      const stnkRows = stnkData.length > 0 ? stnkData : [
+        { nama: 'Budi Santoso', sales: 'Ahmad' },
+        { nama: 'Rani Aprilia', sales: 'DENI' },
+        { nama: 'Citra Permata', sales: 'Sitti' },
+      ];
+      stnkList.innerHTML = stnkRows.slice(0, 5).map(r => `
+        <div class="card-row two-col">
+          <div><div class="cell-label">Nama STNK</div><div class="cell-value">${r.nama || r.nama_pemilik || ''}</div></div>
+          <div><div class="cell-label">Sales</div><div class="cell-value">${r.sales || r.nama_sales || ''}</div></div>
+        </div>
+      `).join('') + '<div class="card-row two-col"></div><div class="card-row two-col"></div>';
+
+      // BPKB
+      const bpkbData = JSON.parse(localStorage.getItem('bpkb_data') || '[]');
+      const bpkbList = document.getElementById('bpkbList');
+      const bpkbRows = bpkbData.length > 0 ? bpkbData : [
+        { nama: 'Andi Wijaya', sales: 'Siti' },
+        { nama: 'Dedi Kurnia', sales: 'Ahmad' },
+        { nama: 'Eka Sari', sales: 'Rizky' },
+      ];
+      bpkbList.innerHTML = bpkbRows.slice(0, 5).map(r => `
+        <div class="card-row two-col">
+          <div><div class="cell-label">Nama STNK</div><div class="cell-value">${r.nama || r.nama_pemilik || ''}</div></div>
+          <div><div class="cell-label">Sales</div><div class="cell-value">${r.sales || r.nama_sales || ''}</div></div>
+        </div>
+      `).join('') + '<div class="card-row two-col"></div><div class="card-row two-col"></div>';
+
+      // SPK
+      const spkData = JSON.parse(localStorage.getItem('spk_data') || '[]');
+      const spkList = document.getElementById('spkList');
+      const spkRows = spkData.length > 0 ? spkData : [
+        { unit: 'Cherry OMODA 5', konsumen: 'Rina Amalia', sales: 'Rizky' },
+        { unit: 'Cherry TIGGO 8', konsumen: 'PT. Maju Jaya', sales: 'Siti' },
+        { unit: 'Cherry OMODA 5', konsumen: 'Anton Wijaya', sales: 'Deni' },
+      ];
+      spkList.innerHTML = spkRows.slice(0, 5).map(r => `
+        <div class="card-row">
+          <div><div class="cell-label">Nama Unit</div><div class="cell-value">${r.unit || r.tipe_kendaraan || ''}</div></div>
+          <div><div class="cell-label">Nama Konsumen</div><div class="cell-value">${r.konsumen || r.nama_pemilik || ''}</div></div>
+          <div><div class="cell-label">Sales</div><div class="cell-value">${r.sales || r.nama_sales || ''}</div></div>
+        </div>
+      `).join('') + '<div class="card-row"></div><div class="card-row"></div>';
+    }
+
+    renderDashboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input SPK - PT. Cherry Lamda Sejahtera</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-brand">
+      <div class="brand-logo">
+        <svg width="52" height="32" viewBox="0 0 52 32" fill="none">
+          <ellipse cx="26" cy="16" rx="25" ry="13" fill="#d0d0d0" stroke="#aaa" stroke-width="1.5"/>
+          <polygon points="26,4 36,20 16,20" fill="#888" stroke="#777" stroke-width="0.5"/>
+          <polygon points="26,4 36,20 26,14" fill="#aaa"/>
+          <polygon points="26,4 16,20 26,14" fill="#bbb"/>
+        </svg>
+      </div>
+      <span class="brand-name">CHERY</span>
+    </div>
+  </header>
+  <div class="sub-header"><span>PT. CHERRY LAMDA SEJAHTERA</span></div>
+
+  <div class="app-layout">
+    <nav class="sidebar" id="sidebar">
+      <a href="dashboard.html" class="sidebar-item" title="Home">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3l9 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="12" width="14" height="9" rx="1" stroke="#fff" stroke-width="2"/></svg>
+        <span class="sidebar-label">Home</span>
+      </a>
+      <a href="input-customer.html" class="sidebar-item" title="Input Data">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v11M7 9l5 5 5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="17" width="16" height="3" rx="1" fill="#fff"/></svg>
+        <span class="sidebar-label">Input Data</span>
+      </a>
+      <a href="input-spk.html" class="sidebar-item active" title="Tracking">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+        <span class="sidebar-label">Tracking / SPK</span>
+      </a>
+      <a href="report-stnk.html" class="sidebar-item" title="Download Data">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v11M7 9l5 5 5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sidebar-label">Download Data</span>
+      </a>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-title-bar">INPUT SPK</div>
+
+      <div class="data-table-wrap">
+        <table class="data-table" id="spkTable">
+          <thead>
+            <tr>
+              <th>No SPK</th>
+              <th>NAMA PEMILIK</th>
+              <th>TIPE KENDARAAN</th>
+              <th>ALAMAT</th>
+              <th>NOMOR RANGKA</th>
+              <th>NAMA SALES</th>
+              <th>NAMA SPV</th>
+              <th>SUMBER</th>
+              <th>TANGGAL SPK</th>
+            </tr>
+          </thead>
+          <tbody id="spkTbody">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-bar-left">
+          <button class="btn-primary" onclick="showAddModal()">Masukkan Data Baru</button>
+        </div>
+        <div class="action-bar-right">
+          <button class="btn-primary" onclick="editSelected()">Edit Data</button>
+          <button class="btn-secondary" onclick="deleteSelected()">Hapus Data</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-overlay" id="spkModal">
+    <div class="modal-box" style="min-width:560px;">
+      <div class="modal-title" id="modalTitle">Masukkan Data SPK Baru</div>
+      <table class="form-table" style="width:100%;">
+        <tr><td>No SPK</td><td><input type="text" id="mNoSPK" placeholder="Contoh: CBR0004"></td></tr>
+        <tr><td>Nama Pemilik</td><td><input type="text" id="mNamaPemilik" placeholder="Nama lengkap pemilik"></td></tr>
+        <tr><td>Tipe Kendaraan</td><td><input type="text" id="mTipe" placeholder="Contoh: TIGGO 8 CSH"></td></tr>
+        <tr><td>Alamat</td><td><input type="text" id="mAlamat" placeholder="Kota / Alamat"></td></tr>
+        <tr><td>Nomor Rangka</td><td><input type="text" id="mNomorRangka" placeholder="Nomor Rangka / VIN"></td></tr>
+        <tr><td>Nama Sales</td><td><input type="text" id="mNamaSales" placeholder="Nama Sales"></td></tr>
+        <tr><td>Nama SPV</td><td><input type="text" id="mNamaSPV" placeholder="Nama Supervisor"></td></tr>
+        <tr><td>Sumber</td><td>
+          <select id="mSumber">
+            <option value="">-- Pilih Sumber --</option>
+            <option>WALK IN</option><option>WEBSITE</option><option>REFERRAL</option>
+            <option>TRANSMART CIBUBUR</option><option>EVENT</option><option>SOCIAL MEDIA</option>
+          </select>
+        </td></tr>
+        <tr><td>Tanggal SPK</td><td><input type="date" id="mTanggal"></td></tr>
+      </table>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('spkModal')">Batal</button>
+        <button class="btn-save" onclick="saveSpk()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+      <div class="modal-title">Konfirmasi Hapus</div>
+      <p style="color:#555;margin-bottom:10px;">Apakah Anda yakin ingin menghapus data yang dipilih?</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('deleteModal')">Batal</button>
+        <button class="btn-danger" onclick="confirmDelete()">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    sidebar.addEventListener('mouseenter', () => sidebar.classList.add('expanded'));
+    sidebar.addEventListener('mouseleave', () => sidebar.classList.remove('expanded'));
+
+    let spkData = JSON.parse(localStorage.getItem('spk_data') || '[]');
+    let editIndex = -1;
+    let selectedIndex = -1;
+
+    if (spkData.length === 0) {
+      spkData = [
+        { no_spk:'CBR0001', nama_pemilik:'CALVIN AKBAR', tipe:'TIGGO 8 CSH', alamat:'JAKARTA SELATAN', nomor_rangka:'B12371823HH451245127', nama_sales:'RYAN MALIK', nama_spv:'TAUFIK ZULIMAN', sumber:'WALK IN', tanggal:'18-03-2026' },
+        { no_spk:'CBR0002', nama_pemilik:'ALDI RIVALDO SAID', tipe:'TIGGO CROSS CSH', alamat:'TANGERANG SELATAN', nomor_rangka:'H123HY88F6DS8F7Q988', nama_sales:'DINO HARRY', nama_spv:'RAIFAN RADANA', sumber:'TRANSMART CIBUBUR', tanggal:'29-02-2026' },
+        { no_spk:'CBR0003', nama_pemilik:'YUSNITA AYU HABIBAH', tipe:'ICAR PREMIUM', alamat:'TANGERANG SELATAN', nomor_rangka:'U31UG23G12H3GYLK12', nama_sales:'ARIF HAMAN', nama_spv:'PANDU RINATA', sumber:'WEBSITE', tanggal:'01-01-2026' },
+      ];
+      localStorage.setItem('spk_data', JSON.stringify(spkData));
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('spkTbody');
+      if (spkData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#aaa;padding:30px;">Belum ada data SPK</td></tr>';
+        return;
+      }
+      tbody.innerHTML = spkData.map((r, i) => `
+        <tr class="${selectedIndex === i ? 'selected' : ''}" onclick="selectRow(${i})" style="cursor:pointer;">
+          <td>${r.no_spk}</td>
+          <td>${r.nama_pemilik}</td>
+          <td>${r.tipe}</td>
+          <td>${r.alamat}</td>
+          <td>${r.nomor_rangka}</td>
+          <td>${r.nama_sales}</td>
+          <td>${r.nama_spv}</td>
+          <td>${r.sumber}</td>
+          <td>${r.tanggal}</td>
+        </tr>
+      `).join('');
+    }
+
+    function selectRow(i) {
+      selectedIndex = (selectedIndex === i) ? -1 : i;
+      renderTable();
+    }
+
+    function showAddModal() {
+      editIndex = -1;
+      document.getElementById('modalTitle').textContent = 'Masukkan Data SPK Baru';
+      ['mNoSPK','mNamaPemilik','mTipe','mAlamat','mNomorRangka','mNamaSales','mNamaSPV','mTanggal'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('mSumber').value = '';
+      // Pre-fill from customer if available
+      const cust = JSON.parse(sessionStorage.getItem('current_customer') || '{}');
+      const veh = JSON.parse(sessionStorage.getItem('current_vehicle') || '{}');
+      if (cust.nama) document.getElementById('mNamaPemilik').value = cust.nama;
+      if (cust.addr3) document.getElementById('mAlamat').value = cust.addr3;
+      if (veh.vin) document.getElementById('mNomorRangka').value = veh.vin;
+      if (veh.material_name) document.getElementById('mTipe').value = veh.material_name;
+      document.getElementById('spkModal').classList.add('show');
+    }
+
+    function editSelected() {
+      if (selectedIndex < 0) { showToast('Pilih baris data terlebih dahulu!', 'error'); return; }
+      editIndex = selectedIndex;
+      const r = spkData[editIndex];
+      document.getElementById('modalTitle').textContent = 'Edit Data SPK';
+      document.getElementById('mNoSPK').value = r.no_spk;
+      document.getElementById('mNamaPemilik').value = r.nama_pemilik;
+      document.getElementById('mTipe').value = r.tipe;
+      document.getElementById('mAlamat').value = r.alamat;
+      document.getElementById('mNomorRangka').value = r.nomor_rangka;
+      document.getElementById('mNamaSales').value = r.nama_sales;
+      document.getElementById('mNamaSPV').value = r.nama_spv;
+      document.getElementById('mSumber').value = r.sumber;
+      document.getElementById('mTanggal').value = r.tanggal;
+      document.getElementById('spkModal').classList.add('show');
+    }
+
+    function saveSpk() {
+      const no = document.getElementById('mNoSPK').value.trim();
+      const nama = document.getElementById('mNamaPemilik').value.trim();
+      if (!no || !nama) { showToast('No SPK dan Nama Pemilik harus diisi!', 'error'); return; }
+      const row = {
+        no_spk: no, nama_pemilik: nama,
+        tipe: document.getElementById('mTipe').value,
+        alamat: document.getElementById('mAlamat').value,
+        nomor_rangka: document.getElementById('mNomorRangka').value,
+        nama_sales: document.getElementById('mNamaSales').value,
+        nama_spv: document.getElementById('mNamaSPV').value,
+        sumber: document.getElementById('mSumber').value,
+        tanggal: document.getElementById('mTanggal').value,
+      };
+      if (editIndex >= 0) { spkData[editIndex] = row; showToast('Data SPK berhasil diperbarui!'); }
+      else { spkData.push(row); showToast('Data SPK berhasil ditambahkan!'); }
+      localStorage.setItem('spk_data', JSON.stringify(spkData));
+      closeModal('spkModal');
+      selectedIndex = -1;
+      renderTable();
+    }
+
+    function deleteSelected() {
+      if (selectedIndex < 0) { showToast('Pilih baris data terlebih dahulu!', 'error'); return; }
+      document.getElementById('deleteModal').classList.add('show');
+    }
+
+    function confirmDelete() {
+      spkData.splice(selectedIndex, 1);
+      localStorage.setItem('spk_data', JSON.stringify(spkData));
+      selectedIndex = -1;
+      closeModal('deleteModal');
+      renderTable();
+      showToast('Data SPK berhasil dihapus!');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast show ${type}`;
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

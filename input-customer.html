@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input Customer - PT. Cherry Lamda Sejahtera</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .form-wrapper {
+    display: flex;
+    gap: 0;
+    align-items: flex-start;
+  }
+  .form-wrapper .form-card { flex: 1; }
+  .address-cell { padding: 0 !important; }
+  .address-cell table { width: 100%; border-collapse: collapse; }
+  .address-cell table td {
+    border: none;
+    border-bottom: 1px solid #ddd;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .address-cell table tr:last-child td { border-bottom: none; }
+  .vehicle-section { margin-top: 24px; }
+</style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-brand">
+      <div class="brand-logo">
+        <svg width="52" height="32" viewBox="0 0 52 32" fill="none">
+          <ellipse cx="26" cy="16" rx="25" ry="13" fill="#d0d0d0" stroke="#aaa" stroke-width="1.5"/>
+          <polygon points="26,4 36,20 16,20" fill="#888" stroke="#777" stroke-width="0.5"/>
+          <polygon points="26,4 36,20 26,14" fill="#aaa"/>
+          <polygon points="26,4 16,20 26,14" fill="#bbb"/>
+        </svg>
+      </div>
+      <span class="brand-name">CHERY</span>
+    </div>
+  </header>
+  <div class="sub-header"><span>PT. CHERRY LAMDA SEJAHTERA</span></div>
+
+  <div class="app-layout">
+    <nav class="sidebar" id="sidebar">
+      <a href="dashboard.html" class="sidebar-item" title="Home">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3l9 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="12" width="14" height="9" rx="1" stroke="#fff" stroke-width="2"/></svg>
+        <span class="sidebar-label">Home</span>
+      </a>
+      <a href="input-customer.html" class="sidebar-item active" title="Input Data">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v11M7 9l5 5 5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="17" width="16" height="3" rx="1" fill="#fff"/></svg>
+        <span class="sidebar-label">Input Data</span>
+      </a>
+      <a href="input-spk.html" class="sidebar-item" title="Tracking">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+        <span class="sidebar-label">Tracking / SPK</span>
+      </a>
+      <a href="report-stnk.html" class="sidebar-item" title="Download Data">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v11M7 9l5 5 5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sidebar-label">Download Data</span>
+      </a>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-title-bar">INPUT CUSTOMER</div>
+
+      <!-- === CUSTOMER PROFILE === -->
+      <div class="form-wrapper">
+        <div class="form-card">
+          <div class="form-section-title">Customer Profile</div>
+          <table class="form-table">
+            <tr>
+              <td>Customer Name</td>
+              <td><input type="text" id="custName" placeholder="Masukkan nama customer"></td>
+              <td style="font-weight:700;width:180px;">Customer gender</td>
+              <td>
+                <select id="custGender">
+                  <option value="">-- Pilih --</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Perusahaan">Perusahaan</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>Id Number</td>
+              <td><input type="text" id="custId" placeholder="Nomor KTP / NIK"></td>
+              <td style="font-weight:700;">Customer phone</td>
+              <td><input type="text" id="custPhone" placeholder="08xxxxxxxxxx"></td>
+            </tr>
+            <tr>
+              <td>Correspondence address</td>
+              <td colspan="3">
+                <table class="address-inner" style="width:100%;border-collapse:collapse;">
+                  <tr><td style="padding:6px 0;border-bottom:1px solid #eee;"><input type="text" id="addr1" placeholder="Jalan, RT/RW" style="width:100%;border:1px solid #ccc;padding:7px 10px;border-radius:4px;"></td></tr>
+                  <tr><td style="padding:6px 0;border-bottom:1px solid #eee;"><input type="text" id="addr2" placeholder="Kelurahan, Kecamatan" style="width:100%;border:1px solid #ccc;padding:7px 10px;border-radius:4px;"></td></tr>
+                  <tr>
+                    <td style="padding:6px 0;display:flex;gap:8px;">
+                      <input type="text" id="addr3" placeholder="Kota / Kabupaten" style="flex:1;border:1px solid #ccc;padding:7px 10px;border-radius:4px;">
+                      <input type="text" id="addrKode" placeholder="Kode Pos" style="width:100px;border:1px solid #ccc;padding:7px 10px;border-radius:4px;">
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td>Provinsi</td>
+              <td><input type="text" id="custProvinsi" placeholder="Provinsi"></td>
+              <td style="font-weight:700;">CITY</td>
+              <td><input type="text" id="custCity" placeholder="Kota"></td>
+            </tr>
+          </table>
+        </div>
+        <div class="form-right-actions">
+          <button class="btn-primary" onclick="goToVehicle()">Add Unit</button>
+          <button class="btn-secondary" onclick="saveBookmark('customer')">SAVE BOOKMARK</button>
+        </div>
+      </div>
+
+      <!-- === VEHICLE INFORMATION === -->
+      <div class="vehicle-section" id="vehicleSection" style="display:none;">
+        <div class="form-wrapper">
+          <div class="form-card">
+            <div class="form-section-title">VEHICLE INFORMATION</div>
+            <table class="form-table">
+              <tr>
+                <td>VIN</td>
+                <td><input type="text" id="vehicleVIN" placeholder="Nomor Rangka Kendaraan"></td>
+              </tr>
+              <tr>
+                <td>MATERIAL NAME</td>
+                <td><input type="text" id="vehicleName" placeholder="Tipe / Nama Kendaraan"></td>
+              </tr>
+              <tr>
+                <td>COLOR</td>
+                <td>
+                  <select id="vehicleColor">
+                    <option value="">-- Pilih Warna --</option>
+                    <option>BLACK</option><option>WHITE</option><option>SILVER</option>
+                    <option>RED</option><option>BLUE</option><option>GREY</option>
+                    <option>BROWN</option><option>PINE BLACK</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td>Production Date</td>
+                <td><input type="text" id="vehicleProd" placeholder="Tahun Produksi (contoh: 2026)"></td>
+              </tr>
+            </table>
+          </div>
+          <div class="form-right-actions">
+            <button class="btn-primary" onclick="addSales()">Add Sales</button>
+            <button class="btn-secondary" onclick="saveBookmark('vehicle')">SAVE BOOKMARK</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    sidebar.addEventListener('mouseenter', () => sidebar.classList.add('expanded'));
+    sidebar.addEventListener('mouseleave', () => sidebar.classList.remove('expanded'));
+
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast show ${type}`;
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function goToVehicle() {
+      const name = document.getElementById('custName').value.trim();
+      if (!name) { showToast('Nama customer harus diisi!', 'error'); return; }
+      // Save customer data to sessionStorage
+      sessionStorage.setItem('current_customer', JSON.stringify({
+        nama: document.getElementById('custName').value,
+        gender: document.getElementById('custGender').value,
+        id_number: document.getElementById('custId').value,
+        phone: document.getElementById('custPhone').value,
+        addr1: document.getElementById('addr1').value,
+        addr2: document.getElementById('addr2').value,
+        addr3: document.getElementById('addr3').value,
+        kode_pos: document.getElementById('addrKode').value,
+        provinsi: document.getElementById('custProvinsi').value,
+        city: document.getElementById('custCity').value,
+      }));
+      document.getElementById('vehicleSection').style.display = 'block';
+      document.getElementById('vehicleSection').scrollIntoView({ behavior: 'smooth' });
+      showToast('Data customer tersimpan. Silakan isi informasi unit.');
+    }
+
+    function addSales() {
+      const vin = document.getElementById('vehicleVIN').value.trim();
+      if (!vin) { showToast('VIN / Nomor Rangka harus diisi!', 'error'); return; }
+      const cust = JSON.parse(sessionStorage.getItem('current_customer') || '{}');
+      const vehicle = {
+        vin: document.getElementById('vehicleVIN').value,
+        material_name: document.getElementById('vehicleName').value,
+        color: document.getElementById('vehicleColor').value,
+        production_date: document.getElementById('vehicleProd').value,
+      };
+      sessionStorage.setItem('current_vehicle', JSON.stringify(vehicle));
+      showToast('Data unit tersimpan! Mengarahkan ke halaman Input SPK...');
+      setTimeout(() => window.location.href = 'input-spk.html', 1500);
+    }
+
+    function saveBookmark(type) {
+      showToast(`Bookmark ${type === 'customer' ? 'Customer Profile' : 'Vehicle Information'} berhasil disimpan!`);
+    }
+  </script>
+</body>
+</html>
